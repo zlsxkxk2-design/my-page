@@ -1,4 +1,7 @@
 {
+  "rewrites": [
+    { "source": "/widget/w:n.png", "destination": "/api/widget?n=:n" }
+  ],
   "redirects": [
     {
       "source": "/(.*)",
