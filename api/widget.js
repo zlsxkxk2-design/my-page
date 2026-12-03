@@ -88,7 +88,7 @@ module.exports = async (req, res) => {
     svg = pcCard(n - 1, count);
   }
   res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
-  // 방문자 브라우저는 매번 확인, Vercel 은 60초 동안 같은 그림 재사용
-  res.setHeader("Cache-Control", failed ? "no-store" : "public, max-age=0, s-maxage=60");
+  // 방문자 브라우저는 매번 확인, Vercel 은 30초 동안 같은 그림 재사용
+  res.setHeader("Cache-Control", failed ? "no-store" : "public, max-age=0, s-maxage=30");
   res.end(svg);
 };
