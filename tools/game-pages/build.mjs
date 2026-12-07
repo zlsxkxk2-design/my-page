@@ -131,7 +131,7 @@ const GUIDE_CSS = `
     .flow li::after{content:'';position:absolute;left:14px;top:34px;bottom:4px;width:2px;background:var(--accent-dim);}
     .flow li:last-child{padding-bottom:0;}
     .flow li:last-child::after{display:none;}
-    .flow b{display:block;font-size:0.94rem;line-height:1.6;padding-top:3px;margin-bottom:4px;}
+    .flow h3{display:block;font-size:0.94rem;line-height:1.6;padding-top:3px;margin-bottom:4px;}
     .flow p{font-size:0.88rem;color:var(--muted);line-height:1.75;}
     .vs td{font-weight:400;color:var(--muted);}
     .vs th,.vs td{word-break:keep-all;overflow-wrap:anywhere;}
@@ -142,6 +142,7 @@ const GUIDE_CSS = `
     .duo .checks li{font-size:0.86rem;}
     .asks{display:flex;flex-direction:column;gap:12px;}
     .ask{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;}
+    .ask h3{font-size:inherit;}
     .ask q{display:inline-block;font-size:0.92rem;font-weight:900;line-height:1.6;padding:9px 14px;border-radius:14px 14px 14px 4px;background:var(--accent-bg);color:var(--text);}
     .ask p{margin-top:10px;font-size:0.87rem;color:var(--muted);line-height:1.75;}
     .more{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
@@ -150,9 +151,15 @@ const GUIDE_CSS = `
     .more b{display:block;font-size:0.92rem;margin-bottom:6px;color:var(--accent-text);}
     .more span{font-size:0.82rem;color:var(--muted);line-height:1.6;}
     .wrap p,.wrap li,.wrap dd,.wrap h1,.wrap h2{word-break:keep-all;}
+    .byline{font-size:0.78rem;color:var(--muted);margin-top:-18px;}
+    .keybox .answer{padding:14px 20px 0;font-size:0.92rem;line-height:1.75;font-weight:700;}
+    .sec-intro a,.faq-body a{color:var(--accent-text);}
     @media (max-width:520px){.duo,.more{grid-template-columns:1fr;}.keybox dl div{grid-template-columns:1fr;gap:4px;}.vs{font-size:0.8rem;}.card .vs th,.card .vs td{padding:10px 5px;}}`;
 
 const intro = (x) => (x.intro ? `<p class="sec-intro">${x.intro}</p>` : "");
+const strip = (s) => String(s).replace(/<br\s*\/?>/g, " ").replace(/<[^>]+>/g, "");
+const isGuide = (g) => g.kind === "guide";
+const dot = (d) => d.replace(/-/g, ".");
 
 // kind 가 없는 항목만 '게임' (kind: "topic"·"guide" 는 게임 메뉴·추천 사양 카드에서 제외, 사이트맵·RSS·llms.txt 에는 포함)
 const isGame = (g) => !g.kind;
@@ -163,7 +170,7 @@ const hexToRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).jo
 const S = {
   image: (g) => `
     <div class="game-image">
-      <img src="../gimg/${g.img}" alt="${esc(g.imgAlt || `${g.name} 원격임대 · 원격PC 임대 - 나노원격임대`)}" loading="eager">
+      <img src="../gimg/${g.img}" alt="${esc(g.imgAlt || `${g.name} 원격임대 · 원격PC 임대 - 나노원격임대`)}" loading="eager"${g.imgSize ? ` width="${g.imgSize[0]}" height="${g.imgSize[1]}"` : ""}>
     </div>`,
   head: (g) => `
     <div>
@@ -172,6 +179,8 @@ const S = {
       <p class="lead">${g.lead}</p>
       ${g.chips ? `<div class="chips">${g.chips.map((c) => `<span class="chip">${esc(c)}</span>`).join("")}</div>` : ""}
     </div>`,
+  byline: (g) => `
+    <p class="byline">작성 나노원격임대 · 게시 <time datetime="${g.published}">${dot(g.published)}</time> · 최종 수정 <time datetime="${g.updated}">${dot(g.updated)}</time></p>`,
   homeBtn: () => `
     <a href="../../index.html#options" class="home-btn">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12L12 3l9 9"/><path d="M9 21V12h6v9"/></svg>
@@ -179,7 +188,7 @@ const S = {
     </a>`,
   facts: (g) => `
     <section class="card">
-      <h2>${esc(g.name)} 한눈에 보기</h2>
+      <h2>${esc(g.factsTitle || `${g.name} 한눈에 보기`)}</h2>
       <table><tbody>${g.facts.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${v}</td></tr>`).join("")}</tbody></table>
     </section>`,
   factHead: (g) => `
@@ -203,7 +212,7 @@ const S = {
     </section>`,
   steps: (g) => `
     <section class="card">
-      <h2>${esc(g.stepsTitle)}</h2>
+      <h2>${esc(g.stepsTitle)}</h2>${g.stepsIntro ? `<p class="sec-intro">${g.stepsIntro}</p>` : ""}
       <ol class="steps">${g.steps.map(([t, d]) => `<li><span><strong>${t}</strong><br>${d}</span></li>`).join("")}</ol>
     </section>`,
   checks: (g) => `
@@ -227,8 +236,8 @@ const S = {
       : `<table><tbody>${sp.rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${v}</td></tr>`).join("")}</tbody></table>`;
     if (sp.auto === "prices") body = body.replace("<table>", "<table class=\"price-table\">"); // 가격 칸은 한 줄로
     return `
-    <section class="card">
-      <h2>${esc(sp.title)}</h2>
+    <section class="card"${sp.id ? ` id="${sp.id}"` : ""}>
+      <h2>${esc(sp.title)}</h2>${intro(sp)}
       ${body}
       ${sp.note ? `<p class="src">${sp.note}</p>` : ""}
     </section>`;
@@ -255,7 +264,7 @@ const S = {
   // ----- 안내 페이지 전용 블록 -----
   keybox: (g) => `
     <section class="keybox">
-      <h2>${esc(g.keybox.title)}</h2>
+      <h2>${esc(g.keybox.title)}</h2>${g.keybox.answer ? `<p class="answer">${g.keybox.answer}</p>` : ""}
       <dl>${g.keybox.items.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
     </section>`,
   cards: (g) => `
@@ -270,7 +279,7 @@ const S = {
     <section class="card">
       <h2>${esc(g.flow.title)}</h2>
       ${intro(g.flow)}
-      <ol class="flow">${g.flow.items.map(([t, d]) => `<li><b>${t}</b><p>${d}</p></li>`).join("")}</ol>
+      <ol class="flow">${g.flow.items.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol>
     </section>`,
   vsTable: (g) => `
     <section class="card">
@@ -289,7 +298,7 @@ const S = {
     <section>
       <h2>${esc(g.asks.title)}</h2>
       ${intro(g.asks)}
-      <div class="asks">${g.asks.items.map(([q, d]) => `<div class="ask"><q>${q}</q><p>${d}</p></div>`).join("")}</div>
+      <div class="asks">${g.asks.items.map(([q, d]) => `<div class="ask"><h3><q>${q}</q></h3><p>${d}</p></div>`).join("")}</div>
     </section>`,
   more: (g) => `
     <section>
@@ -315,11 +324,11 @@ const LAYOUTS = {
   L4: ["head", "homeBtn", "image", "compare", "grid", "recommend", "spec", "faq", "cta"],
   L5: ["factHead", "image", "notice", "points", "spec", "recommend", "homeBtn", "faq", "cta"],
   // 안내(guide) 페이지: 정의 → 한눈에 보기 → 이용 순서 → 옵션별 가격표 → 집PC 비교 → 주의사항 → 블로그 → FAQ
-  LG: ["image", "head", "homeBtn", "facts", "steps", "spec", "compare", "notice", "links", "faq", "cta"],
+  LG: ["image", "head", "byline", "homeBtn", "facts", "steps", "spec", "compare", "notice", "links", "faq", "more", "cta"],
   // 안내 페이지: 처음 빌리기 전 체크리스트
-  LC: ["image", "head", "keybox", "cards", "vsTable", "flow", "notice", "homeBtn", "faq", "more", "cta"],
+  LC: ["image", "head", "byline", "keybox", "cards", "vsTable", "flow", "notice", "homeBtn", "faq", "more", "cta"],
   // 안내 페이지: 가상 PC / 실제 PC 구별
-  LV: ["head", "image", "keybox", "vsTable", "flow", "duo", "asks", "notice", "homeBtn", "faq", "more", "cta"],
+  LV: ["head", "byline", "image", "keybox", "vsTable", "flow", "duo", "asks", "notice", "homeBtn", "faq", "more", "cta"],
 };
 
 // 상단 메뉴: 메인 페이지와 같은 항목. 게임 목록은 index.html 의 .nav-dropdown-menu 를 읽어 순서·이름을 맞춤
@@ -378,6 +387,37 @@ function render(g) {
     author: { "@id": `${SITE}/#organization` },
     about: { "@id": `${SITE}/#organization` },
   };
+  // 안내 페이지: 게시일·작성 주체(Article), 화면의 단계 목록과 같은 HowTo
+  const extraLd = [];
+  if (isGuide(g)) {
+    const org = { "@type": "Organization", "@id": `${SITE}/#organization`, name: "나노원격임대", url: `${SITE}/` };
+    pageLd.datePublished = g.published;
+    extraLd.push({
+      "@context": "https://schema.org", "@type": "Article", "@id": `${url}#article`,
+      headline: strip(g.h1), description: g.description, image: ogImg, inLanguage: "ko-KR",
+      datePublished: g.published, dateModified: g.updated, author: org, publisher: org,
+      mainEntityOfPage: { "@id": `${url}#webpage` },
+    });
+    if (g.howtoFrom) {
+      const [name, items] = g.howtoFrom === "steps" ? [g.stepsTitle, g.steps] : [g.flow.title, g.flow.items];
+      extraLd.push({
+        "@context": "https://schema.org", "@type": "HowTo", "@id": `${url}#howto`, name, inLanguage: "ko-KR",
+        step: items.map(([t, d], i) => ({ "@type": "HowToStep", position: i + 1, name: strip(t), text: strip(d) })),
+      });
+    }
+  }
+  const extraLdTags = extraLd.map((x) => `\n  <script type="application/ld+json">${JSON.stringify(x)}</script>`).join("");
+  const social = isGuide(g) ? `
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image:alt" content="${esc(g.imgAlt)}">
+  <meta property="og:image:width" content="${g.imgSize[0]}">
+  <meta property="og:image:height" content="${g.imgSize[1]}">
+  <meta property="article:published_time" content="${g.published}">
+  <meta property="article:modified_time" content="${g.updated}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(g.title.replace(/ \| 나노원격임대$/, ""))}">
+  <meta name="twitter:description" content="${esc(g.description)}">
+  <meta name="twitter:image" content="${ogImg}">` : "";
   const body = LAYOUTS[g.layout].map((k) => S[k](g)).join("\n");
   return `<!DOCTYPE html>
 <html lang="ko">
@@ -397,14 +437,14 @@ function render(g) {
   <link rel="icon" type="image/png" sizes="192x192" href="../../images/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../../images/apple-touch-icon.png">
   <meta property="og:site_name" content="나노원격임대">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="${isGuide(g) ? "article" : "website"}">${social}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
   <script>try{if(localStorage.getItem('nano-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
   <script type="application/ld+json">${JSON.stringify(faqLd)}</script>
   <script type="application/ld+json">${JSON.stringify(crumbLd)}</script>
-  <script type="application/ld+json">${JSON.stringify(pageLd)}</script>
+  <script type="application/ld+json">${JSON.stringify(pageLd)}</script>${extraLdTags}
   <style>${CSS}${g.guideCss ? GUIDE_CSS : ""}
     :root{--accent:${g.accent};--accent-text:${g.accent};--accent-dim:rgba(${hexToRgb(g.accent)},0.35);--accent-bg:rgba(${hexToRgb(g.accent)},0.1);}
     html[data-theme="light"]{--accent-text:color-mix(in srgb, ${g.accent} 62%, #000);}
