@@ -2021,6 +2021,22 @@ html[data-theme="light"] .hero-summary dt { color: #0891b2; }
 .footer-updated { margin: 6px 0 0; font-size: 12px; opacity: .7; }
 .site-header { display: contents; }
 
+/* 이용 가이드 카드 섹션 */
+.guides { padding: 60px 20px; max-width: 1100px; margin: 0 auto; }
+.guides-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.guide-card { display: flex; flex-direction: column; overflow: hidden; background: var(--bg-card); border: 1px solid rgba(0, 229, 255, 0.2); border-radius: var(--radius-md); text-decoration: none; transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition); }
+.guide-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--shadow-glow); }
+.guide-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.guide-card-body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 18px; word-break: keep-all; }
+.guide-card-tag { align-self: flex-start; font-size: 0.74rem; font-weight: 700; color: var(--accent); border: 1px solid var(--border-hover); border-radius: var(--radius-full); padding: 3px 10px; }
+.guide-card strong { font-size: 1.05rem; line-height: 1.45; color: var(--text-primary); }
+.guide-card-desc { font-size: 0.88rem; line-height: 1.65; color: var(--text-secondary); }
+.guide-card-more { margin-top: auto; padding-top: 6px; font-size: 0.85rem; font-weight: 700; color: var(--accent); }
+.footer-contact { flex-wrap: wrap; justify-content: center; }
+html[data-theme="light"] .guide-card { border-color: rgba(15, 23, 42, 0.1); box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06); }
+html[data-theme="light"] .guide-card:hover { border-color: #0891b2; }
+@media (max-width: 860px) { .guides { padding: 48px 16px; } .guides-grid { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; } }
+
 /* 이용 방법 섹션 */
 .howto { padding: 60px 20px; max-width: 1100px; margin: 0 auto; }
 .howto-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }

@@ -106,6 +106,54 @@ const CSS = `
     .price-table td:nth-child(3){white-space:nowrap;}
     @media (max-width:480px){.grid{grid-template-columns:1fr;}h1{font-size:1.4rem;}th{white-space:normal;}}`;
 
+// 안내 페이지 전용 CSS — guideCss:true 인 페이지에만 붙는다 (다른 페이지 출력에는 영향 없음)
+const GUIDE_CSS = `
+    .sec-intro{font-size:0.9rem;color:var(--muted);line-height:1.8;margin:-4px 0 16px;}
+    .keybox{border:1px solid var(--accent-dim);border-radius:var(--radius);overflow:hidden;background:var(--card);}
+    .keybox h2{margin:0;padding:16px 20px;background:var(--accent-bg);}
+    .keybox dl{padding:6px 20px 10px;}
+    .keybox dl div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 0;border-bottom:1px dashed var(--border);}
+    .keybox dl div:last-child{border-bottom:none;}
+    .keybox dt{font-size:0.82rem;font-weight:900;color:var(--accent-text);}
+    .keybox dd{font-size:0.9rem;line-height:1.7;color:var(--muted);}
+    .ncards{list-style:none;display:flex;flex-direction:column;gap:14px;}
+    .ncard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px 20px;}
+    .ncard-top{display:flex;align-items:center;gap:14px;margin-bottom:12px;}
+    .ncard-no{flex-shrink:0;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:900;color:var(--accent-text);background:var(--accent-bg);border:1px solid var(--accent-dim);}
+    .ncard h3{font-size:1rem;font-weight:900;line-height:1.5;}
+    .ncard p{font-size:0.9rem;color:var(--muted);line-height:1.8;}
+    .ncard .where{margin-top:14px;padding:11px 14px;border-radius:10px;background:var(--card2);font-size:0.82rem;}
+    .ncard .where b{color:var(--accent-text);margin-right:8px;}
+    .ncard a,.flow a,.keybox a{color:var(--accent-text);}
+    .flow{list-style:none;counter-reset:f;}
+    .flow li{counter-increment:f;position:relative;padding:0 0 20px 46px;}
+    .flow li::before{content:counter(f);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:900;color:#0a0a12;background:var(--accent);}
+    .flow li::after{content:'';position:absolute;left:14px;top:34px;bottom:4px;width:2px;background:var(--accent-dim);}
+    .flow li:last-child{padding-bottom:0;}
+    .flow li:last-child::after{display:none;}
+    .flow b{display:block;font-size:0.94rem;line-height:1.6;padding-top:3px;margin-bottom:4px;}
+    .flow p{font-size:0.88rem;color:var(--muted);line-height:1.75;}
+    .vs td{font-weight:400;color:var(--muted);}
+    .vs th,.vs td{word-break:keep-all;overflow-wrap:anywhere;}
+    .vs th[scope="row"]{white-space:nowrap;}
+    .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .duo>div{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:14px;padding:18px 16px;}
+    .duo h3{font-size:0.95rem;font-weight:900;margin-bottom:12px;}
+    .duo .checks li{font-size:0.86rem;}
+    .asks{display:flex;flex-direction:column;gap:12px;}
+    .ask{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;}
+    .ask q{display:inline-block;font-size:0.92rem;font-weight:900;line-height:1.6;padding:9px 14px;border-radius:14px 14px 14px 4px;background:var(--accent-bg);color:var(--text);}
+    .ask p{margin-top:10px;font-size:0.87rem;color:var(--muted);line-height:1.75;}
+    .more{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .more a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 16px;}
+    .more a:hover{border-color:var(--accent);}
+    .more b{display:block;font-size:0.92rem;margin-bottom:6px;color:var(--accent-text);}
+    .more span{font-size:0.82rem;color:var(--muted);line-height:1.6;}
+    .wrap p,.wrap li,.wrap dd,.wrap h1,.wrap h2{word-break:keep-all;}
+    @media (max-width:520px){.duo,.more{grid-template-columns:1fr;}.keybox dl div{grid-template-columns:1fr;gap:4px;}.vs{font-size:0.8rem;}.card .vs th,.card .vs td{padding:10px 5px;}}`;
+
+const intro = (x) => (x.intro ? `<p class="sec-intro">${x.intro}</p>` : "");
+
 // kind 가 없는 항목만 '게임' (kind: "topic"·"guide" 는 게임 메뉴·추천 사양 카드에서 제외, 사이트맵·RSS·llms.txt 에는 포함)
 const isGame = (g) => !g.kind;
 
@@ -204,6 +252,50 @@ const S = {
       <h2>${esc(g.linksTitle)}</h2>
       <ul class="points">${g.links.map(([t, u, d]) => `<li><span><a href="${u}" target="_blank" rel="noopener"><strong>${esc(t)}</strong></a>${d ? ` — ${d}` : ""}</span></li>`).join("")}</ul>
     </section>`,
+  // ----- 안내 페이지 전용 블록 -----
+  keybox: (g) => `
+    <section class="keybox">
+      <h2>${esc(g.keybox.title)}</h2>
+      <dl>${g.keybox.items.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+    </section>`,
+  cards: (g) => `
+    <section>
+      <h2>${esc(g.cards.title)}</h2>
+      ${intro(g.cards)}
+      <ol class="ncards">${g.cards.items.map(([t, d, w], i) => `
+        <li class="ncard"><div class="ncard-top"><span class="ncard-no" aria-hidden="true">${i + 1}</span><h3>${t}</h3></div><p>${d}</p><p class="where"><b>확인할 곳</b>${w}</p></li>`).join("")}
+      </ol>
+    </section>`,
+  flow: (g) => `
+    <section class="card">
+      <h2>${esc(g.flow.title)}</h2>
+      ${intro(g.flow)}
+      <ol class="flow">${g.flow.items.map(([t, d]) => `<li><b>${t}</b><p>${d}</p></li>`).join("")}</ol>
+    </section>`,
+  vsTable: (g) => `
+    <section class="card">
+      <h2>${esc(g.vs.title)}</h2>
+      ${intro(g.vs)}
+      <table class="vs"><thead><tr>${g.vs.head.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${g.vs.rows.map(([k, ...v]) => `<tr><th scope="row">${k}</th>${v.map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>
+      ${g.vs.note ? `<p class="src">${g.vs.note}</p>` : ""}
+    </section>`,
+  duo: (g) => `
+    <section>
+      <h2>${esc(g.duo.title)}</h2>
+      ${intro(g.duo)}
+      <div class="duo">${g.duo.cols.map(([t, list]) => `<div><h3>${t}</h3><ul class="checks">${list.map((c) => `<li>${c}</li>`).join("")}</ul></div>`).join("")}</div>
+    </section>`,
+  asks: (g) => `
+    <section>
+      <h2>${esc(g.asks.title)}</h2>
+      ${intro(g.asks)}
+      <div class="asks">${g.asks.items.map(([q, d]) => `<div class="ask"><q>${q}</q><p>${d}</p></div>`).join("")}</div>
+    </section>`,
+  more: (g) => `
+    <section>
+      <h2>이어서 읽기</h2>
+      <div class="more">${g.more.map(([t, u, d]) => `<a href="${u}"><b>${t}</b><span>${d}</span></a>`).join("")}</div>
+    </section>`,
   cta: (g) => `
     <div class="cta">
       <p class="cta-label">${esc(g.ctaLabel || "궁금한 점은 카카오톡으로 편하게 물어보세요")}</p>
@@ -224,6 +316,10 @@ const LAYOUTS = {
   L5: ["factHead", "image", "notice", "points", "spec", "recommend", "homeBtn", "faq", "cta"],
   // 안내(guide) 페이지: 정의 → 한눈에 보기 → 이용 순서 → 옵션별 가격표 → 집PC 비교 → 주의사항 → 블로그 → FAQ
   LG: ["image", "head", "homeBtn", "facts", "steps", "spec", "compare", "notice", "links", "faq", "cta"],
+  // 안내 페이지: 처음 빌리기 전 체크리스트
+  LC: ["image", "head", "keybox", "cards", "vsTable", "flow", "notice", "homeBtn", "faq", "more", "cta"],
+  // 안내 페이지: 가상 PC / 실제 PC 구별
+  LV: ["head", "image", "keybox", "vsTable", "flow", "duo", "asks", "notice", "homeBtn", "faq", "more", "cta"],
 };
 
 // 상단 메뉴: 메인 페이지와 같은 항목. 게임 목록은 index.html 의 .nav-dropdown-menu 를 읽어 순서·이름을 맞춤
@@ -309,7 +405,7 @@ function render(g) {
   <script type="application/ld+json">${JSON.stringify(faqLd)}</script>
   <script type="application/ld+json">${JSON.stringify(crumbLd)}</script>
   <script type="application/ld+json">${JSON.stringify(pageLd)}</script>
-  <style>${CSS}
+  <style>${CSS}${g.guideCss ? GUIDE_CSS : ""}
     :root{--accent:${g.accent};--accent-text:${g.accent};--accent-dim:rgba(${hexToRgb(g.accent)},0.35);--accent-bg:rgba(${hexToRgb(g.accent)},0.1);}
     html[data-theme="light"]{--accent-text:color-mix(in srgb, ${g.accent} 62%, #000);}
   </style>

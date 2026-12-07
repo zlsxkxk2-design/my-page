@@ -6,7 +6,23 @@
     <atom:link href="https://xn--i89a73jyusvua.com/rss.xml" rel="self" type="application/rss+xml"/>
     <description>24시간 게임 원격PC 임대 — 게임별 원격PC 이용 안내</description>
     <language>ko</language>
-    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+
+    <item>
+      <title>원격PC 대여 전 체크리스트 | 신청 전 점검 5항목</title>
+      <link>https://xn--i89a73jyusvua.com/game/game/remote-pc-checklist.html</link>
+      <description><![CDATA[원격PC를 처음 대여하는 분을 위한 신청 전 점검표. 게임 안내, 옵션 선택, 남은 대수, 비용 계산, 접속 준비까지 다섯 항목과 상담 메모, 첫 접속 날 확인 순서를 담았습니다.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://xn--i89a73jyusvua.com/game/game/remote-pc-checklist.html</guid>
+    </item>
+
+    <item>
+      <title>가상 PC와 실제 PC 임대 구별법 | 비교표·확인 순서</title>
+      <link>https://xn--i89a73jyusvua.com/game/game/vm-vs-real-pc.html</link>
+      <description><![CDATA[원격으로 빌린 윈도우가 가상 머신인지 실제 PC인지 구별하는 방법. 구조 차이 비교표, 윈도우에서 확인하는 네 단계, 용도별 선택 기준, 계약 전 질문을 정리했습니다.]]></description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="true">https://xn--i89a73jyusvua.com/game/game/vm-vs-real-pc.html</guid>
+    </item>
 
     <item>
       <title>리니지2 BASIC 원격 임대 | 글루딘 서버 리니지2 원격PC</title>

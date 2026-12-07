@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>가상 PC와 실제 PC 임대 구별법 | 비교표·확인 순서 | 나노원격임대</title>
+  <meta name="description" content="원격으로 빌린 윈도우가 가상 머신인지 실제 PC인지 구별하는 방법. 구조 차이 비교표, 윈도우에서 확인하는 네 단계, 용도별 선택 기준, 계약 전 질문을 정리했습니다.">
+  <meta name="keywords" content="가상 PC 임대, 실제 PC 임대, 가상 머신 확인 방법, 가상임대PC 차이, vCPU 뜻, 원격PC 가상머신, 원격임대, 나노원격임대">
+  <meta property="og:title" content="가상 PC와 실제 PC 임대 구별법 | 비교표·확인 순서">
+  <meta property="og:description" content="원격으로 빌린 윈도우가 가상 머신인지 실제 PC인지 구별하는 방법. 구조 차이 비교표, 윈도우에서 확인하는 네 단계, 용도별 선택 기준, 계약 전 질문을 정리했습니다.">
+  <meta property="og:image" content="https://원격임대.com/game/gimg/vm-vs-real-remote-pc.webp">
+  <meta property="og:url" content="https://원격임대.com/game/game/vm-vs-real-pc.html">
+  <link rel="canonical" href="https://원격임대.com/game/game/vm-vs-real-pc.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../images/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../images/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../images/apple-touch-icon.png">
+  <meta property="og:site_name" content="나노원격임대">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+  <script>try{if(localStorage.getItem('nano-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"작업 관리자에 '가상 머신' 줄이 없으면 실제 PC인가요?","acceptedAnswer":{"@type":"Answer","text":"그렇게 단정할 수는 없습니다. 환경이나 설정에 따라 표시가 다를 수 있고, 또 '가상화: 사용'은 CPU의 가상화 기능이 켜져 있다는 뜻이라 '가상 머신' 표시와는 다른 항목입니다. 시스템 정보와 장치 관리자를 함께 보고 업체에도 물어보세요."}},{"@type":"Question","name":"vCPU는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"가상 PC에 배정하는 가상의 처리 장치 수입니다. 실제 CPU의 처리 시간을 어떻게 나누는지는 서비스마다 달라서, 같은 숫자라도 체감 성능이 같지 않을 수 있습니다."}},{"@type":"Question","name":"가상 PC에서는 게임이 전부 안 되나요?","acceptedAnswer":{"@type":"Answer","text":"전부 안 되는 것은 아닙니다. 그래픽 구성이 받쳐 주고 게임이 허용하면 돌아갈 수 있습니다. 두 조건은 게임마다, 상품마다 다르므로 결제 전에 확인해야 합니다."}},{"@type":"Question","name":"가상 PC가 더 저렴하면 손해 보는 것인가요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 장비를 나눠 쓰기 때문에 가격을 낮출 수 있는 정상적인 서비스 방식입니다. 가벼운 작업이라면 합리적인 선택이 될 수 있습니다."}},{"@type":"Question","name":"나노원격임대에서 빌리면 PC를 누구와 나눠 쓰나요?","acceptedAnswer":{"@type":"Answer","text":"나눠 쓰지 않습니다. 실제 PC 한 대를 한 분이 사용하는 방식이며, 옵션에 따라 내장 그래픽 또는 외장 그래픽 구성이 다릅니다. 월 요금은 35,000원부터입니다."}},{"@type":"Question","name":"이미 다른 곳에서 쓰는 PC가 느린데 가상 머신 때문일까요?","acceptedAnswer":{"@type":"Answer","text":"원인 후보 중 하나일 뿐입니다. 부족한 메모리, 그래픽 설정, 접속 인터넷, 함께 켠 프로그램 수도 원인이 됩니다. 위 4단계로 방식을 확인하면서 작업 관리자의 사용률도 같이 보세요."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://원격임대.com/game/game/vm-vs-real-pc.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"원격임대","item":"https://원격임대.com/"},{"@type":"ListItem","position":2,"name":"가상 PC와 실제 PC 임대 구별법","item":"https://원격임대.com/game/game/vm-vs-real-pc.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://원격임대.com/game/game/vm-vs-real-pc.html#webpage","name":"가상 PC와 실제 PC 임대 구별법 | 비교표·확인 순서","description":"원격으로 빌린 윈도우가 가상 머신인지 실제 PC인지 구별하는 방법. 구조 차이 비교표, 윈도우에서 확인하는 네 단계, 용도별 선택 기준, 계약 전 질문을 정리했습니다.","url":"https://원격임대.com/game/game/vm-vs-real-pc.html","inLanguage":"ko-KR","dateModified":"2026-12-07","primaryImageOfPage":"https://원격임대.com/game/gimg/vm-vs-real-remote-pc.webp","isPartOf":{"@id":"https://원격임대.com/#website"},"publisher":{"@id":"https://원격임대.com/#organization"},"author":{"@id":"https://원격임대.com/#organization"},"about":{"@id":"https://원격임대.com/#organization"}}</script>
+  <style>
+    :root{--bg:#0a0a12;--card:#13131f;--card2:#181828;--border:rgba(255,255,255,0.08);--text:#f0f0ff;--muted:#9a9ab8;--kakao:#ffeb00;--radius:16px;--chip-bg:rgba(255,255,255,0.08);--chip-bg-hover:rgba(255,255,255,0.16);}
+    html[data-theme="light"]{--bg:#f5f7fb;--card:#ffffff;--card2:#f1f5fb;--border:rgba(15,23,42,0.10);--text:#111827;--muted:#4b5563;--chip-bg:rgba(15,23,42,0.06);--chip-bg-hover:rgba(15,23,42,0.12);color-scheme:light;}
+    .top-right{display:flex;align-items:center;gap:12px;}
+    .theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--chip-bg);color:var(--text);cursor:pointer;}
+    .theme-toggle:hover{background:var(--chip-bg-hover);}
+    .theme-toggle .icon-moon{display:none;}
+    html[data-theme="light"] .theme-toggle .icon-sun{display:none;}
+    html[data-theme="light"] .theme-toggle .icon-moon{display:block;}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;min-height:100svh;display:flex;flex-direction:column;align-items:center;}
+    a{color:inherit;}
+    .top-bar{width:100%;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:relative;border-bottom:1px solid var(--border);}
+    .top-nav-wrap{flex:1;display:flex;justify-content:center;}
+    .top-nav{display:flex;align-items:center;flex-wrap:wrap;gap:2px;list-style:none;}
+    .top-nav a,.top-dd-btn{display:inline-block;padding:8px 11px;font-family:inherit;font-size:0.84rem;font-weight:700;color:var(--muted);text-decoration:none;background:none;border:0;border-radius:8px;cursor:pointer;white-space:nowrap;}
+    .top-nav a:hover,.top-dd-btn:hover{color:var(--text);background:var(--chip-bg);}
+    .top-nav a.top-cta{border:1px solid var(--accent);color:var(--accent-text);}
+    .top-dd{position:relative;}
+    .top-dd-menu{display:none;position:absolute;top:calc(100% + 8px);right:0;z-index:50;list-style:none;width:max-content;max-width:calc(100vw - 32px);padding:8px;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.45);}
+    .top-dd-menu.open{display:grid;grid-template-columns:repeat(3,auto);gap:2px 4px;}
+    .top-dd-menu a{display:block;padding:8px 12px;font-size:0.82rem;}
+    .top-dd-menu a.cur{color:var(--accent-text);background:var(--chip-bg);}
+    @media (max-width:900px){.top-nav-wrap{order:3;flex-basis:100%;justify-content:flex-start;}.top-dd{position:static;}.top-dd-menu{left:16px;right:16px;top:100%;width:auto;max-width:none;}.top-dd-menu.open{grid-template-columns:repeat(2,1fr);}}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:0.82rem;font-weight:700;text-decoration:none;background:var(--chip-bg);border:1px solid var(--border);padding:8px 14px;border-radius:8px;transition:background 0.2s;}
+    .back-link:hover{background:var(--chip-bg-hover);}
+    .site-name{text-decoration:none;font-size:0.9rem;font-weight:900;background:linear-gradient(135deg,#7c3aed,#0088cc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .wrap{width:100%;max-width:680px;padding:44px 24px 64px;display:flex;flex-direction:column;gap:32px;}
+    .game-image{width:100%;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);}
+    .game-image img{width:100%;height:auto;display:block;}
+    .eyebrow{font-size:0.78rem;font-weight:900;letter-spacing:0.08em;color:var(--accent-text);text-transform:uppercase;}
+    h1{font-size:1.65rem;font-weight:900;letter-spacing:-0.02em;line-height:1.35;}
+    h1 em{font-style:normal;color:var(--accent-text);}
+    h2{font-size:1.1rem;font-weight:900;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+    h2::before{content:'';width:4px;height:1.1em;border-radius:2px;background:var(--accent);}
+    .lead{font-size:0.96rem;color:var(--muted);line-height:1.85;margin-top:12px;}
+    .lead strong{color:var(--text);}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+    .chip{font-size:0.78rem;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--accent-dim);color:var(--accent-text);background:var(--accent-bg);}
+    .home-btn{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.05rem;font-weight:900;color:#fff;text-decoration:none;background:linear-gradient(135deg,#7c3aed,#0088cc);padding:17px 28px;border-radius:14px;box-shadow:0 6px 24px rgba(124,58,237,0.4);transition:opacity 0.2s,transform 0.15s;}
+    .home-btn:hover{opacity:0.92;transform:translateY(-2px);}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px 22px;}
+    .card.accent{border-color:var(--accent-dim);background:linear-gradient(160deg,var(--accent-bg),var(--card) 55%);}
+    .points{list-style:none;display:flex;flex-direction:column;gap:14px;}
+    .points li{display:flex;gap:12px;font-size:0.92rem;color:var(--muted);line-height:1.7;}
+    .points li::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:9px;}
+    .points strong{color:var(--text);}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .grid .cell{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 16px;}
+    .grid .cell b{display:block;font-size:0.95rem;margin-bottom:6px;color:var(--accent-text);}
+    .grid .cell p{font-size:0.85rem;color:var(--muted);line-height:1.65;}
+    .steps{list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:14px;}
+    .steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;font-size:0.92rem;color:var(--muted);line-height:1.7;}
+    .steps li::before{content:counter(s);flex-shrink:0;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.9rem;color:#0a0a12;background:var(--accent);}
+    .steps strong{color:var(--text);}
+    .checks{list-style:none;display:flex;flex-direction:column;gap:10px;}
+    .checks li{font-size:0.92rem;color:var(--muted);line-height:1.6;padding-left:28px;position:relative;}
+    .checks li::before{content:'✓';position:absolute;left:0;top:0;width:20px;height:20px;border-radius:6px;background:var(--accent-bg);color:var(--accent-text);font-weight:900;font-size:0.8rem;display:flex;align-items:center;justify-content:center;}
+    .notice{border-left:4px solid var(--accent);background:var(--card2);border-radius:0 12px 12px 0;padding:18px 18px;font-size:0.9rem;color:var(--muted);line-height:1.75;}
+    .notice b{color:var(--text);display:block;margin-bottom:6px;}
+    table{width:100%;border-collapse:collapse;font-size:0.86rem;}
+    th,td{padding:11px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;line-height:1.5;}
+    th{color:var(--muted);font-weight:700;white-space:nowrap;}
+    thead th{color:var(--accent-text);font-size:0.8rem;}
+    tr:last-child th,tr:last-child td{border-bottom:none;}
+    td{font-weight:700;}
+    .src{font-size:0.76rem;color:var(--muted);margin-top:12px;line-height:1.6;}
+    .opts{display:flex;flex-direction:column;gap:10px;}
+    .opt{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;}
+    .opt b{font-size:0.95rem;}
+    .opt span{font-size:0.8rem;color:var(--muted);}
+    .opt i{font-style:normal;font-size:0.75rem;font-weight:900;color:var(--accent-text);white-space:nowrap;}
+    .rec-text{font-size:0.88rem;color:var(--muted);line-height:1.75;margin-top:14px;}
+    details{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+    details+details{margin-top:10px;}
+    details[open]{border-color:var(--accent-dim);}
+    summary{padding:16px 20px;font-size:0.92rem;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+    summary::-webkit-details-marker{display:none;}
+    summary::after{content:'+';font-size:1.2rem;color:var(--accent-text);flex-shrink:0;}
+    details[open] summary::after{content:'−';}
+    .faq-body{padding:0 20px 16px;font-size:0.88rem;color:var(--muted);line-height:1.8;}
+    .cta{display:flex;flex-direction:column;gap:12px;}
+    .cta-label{font-size:0.8rem;color:var(--muted);text-align:center;}
+    .btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:50px;font-size:1rem;font-weight:700;text-decoration:none;transition:transform 0.2s;}
+    .btn:hover{transform:translateY(-2px);}
+    .btn-kakao{background:var(--kakao);color:#3a1d1d;box-shadow:0 4px 20px rgba(255,235,0,0.2);}
+    .btn-main{color:var(--muted);border:1px solid var(--border);font-size:0.9rem;}
+    .btn-main:hover{color:var(--text);}
+    .fact-head{display:flex;flex-direction:column;gap:6px;margin-bottom:18px;}
+    .price-table td:nth-child(3){white-space:nowrap;}
+    @media (max-width:480px){.grid{grid-template-columns:1fr;}h1{font-size:1.4rem;}th{white-space:normal;}}
+    .sec-intro{font-size:0.9rem;color:var(--muted);line-height:1.8;margin:-4px 0 16px;}
+    .keybox{border:1px solid var(--accent-dim);border-radius:var(--radius);overflow:hidden;background:var(--card);}
+    .keybox h2{margin:0;padding:16px 20px;background:var(--accent-bg);}
+    .keybox dl{padding:6px 20px 10px;}
+    .keybox dl div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 0;border-bottom:1px dashed var(--border);}
+    .keybox dl div:last-child{border-bottom:none;}
+    .keybox dt{font-size:0.82rem;font-weight:900;color:var(--accent-text);}
+    .keybox dd{font-size:0.9rem;line-height:1.7;color:var(--muted);}
+    .ncards{list-style:none;display:flex;flex-direction:column;gap:14px;}
+    .ncard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px 20px;}
+    .ncard-top{display:flex;align-items:center;gap:14px;margin-bottom:12px;}
+    .ncard-no{flex-shrink:0;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:900;color:var(--accent-text);background:var(--accent-bg);border:1px solid var(--accent-dim);}
+    .ncard h3{font-size:1rem;font-weight:900;line-height:1.5;}
+    .ncard p{font-size:0.9rem;color:var(--muted);line-height:1.8;}
+    .ncard .where{margin-top:14px;padding:11px 14px;border-radius:10px;background:var(--card2);font-size:0.82rem;}
+    .ncard .where b{color:var(--accent-text);margin-right:8px;}
+    .ncard a,.flow a,.keybox a{color:var(--accent-text);}
+    .flow{list-style:none;counter-reset:f;}
+    .flow li{counter-increment:f;position:relative;padding:0 0 20px 46px;}
+    .flow li::before{content:counter(f);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:900;color:#0a0a12;background:var(--accent);}
+    .flow li::after{content:'';position:absolute;left:14px;top:34px;bottom:4px;width:2px;background:var(--accent-dim);}
+    .flow li:last-child{padding-bottom:0;}
+    .flow li:last-child::after{display:none;}
+    .flow b{display:block;font-size:0.94rem;line-height:1.6;padding-top:3px;margin-bottom:4px;}
+    .flow p{font-size:0.88rem;color:var(--muted);line-height:1.75;}
+    .vs td{font-weight:400;color:var(--muted);}
+    .vs th,.vs td{word-break:keep-all;overflow-wrap:anywhere;}
+    .vs th[scope="row"]{white-space:nowrap;}
+    .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .duo>div{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:14px;padding:18px 16px;}
+    .duo h3{font-size:0.95rem;font-weight:900;margin-bottom:12px;}
+    .duo .checks li{font-size:0.86rem;}
+    .asks{display:flex;flex-direction:column;gap:12px;}
+    .ask{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;}
+    .ask q{display:inline-block;font-size:0.92rem;font-weight:900;line-height:1.6;padding:9px 14px;border-radius:14px 14px 14px 4px;background:var(--accent-bg);color:var(--text);}
+    .ask p{margin-top:10px;font-size:0.87rem;color:var(--muted);line-height:1.75;}
+    .more{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .more a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 16px;}
+    .more a:hover{border-color:var(--accent);}
+    .more b{display:block;font-size:0.92rem;margin-bottom:6px;color:var(--accent-text);}
+    .more span{font-size:0.82rem;color:var(--muted);line-height:1.6;}
+    .wrap p,.wrap li,.wrap dd,.wrap h1,.wrap h2{word-break:keep-all;}
+    @media (max-width:520px){.duo,.more{grid-template-columns:1fr;}.keybox dl div{grid-template-columns:1fr;gap:4px;}.vs{font-size:0.8rem;}.card .vs th,.card .vs td{padding:10px 5px;}}
+    :root{--accent:#fb923c;--accent-text:#fb923c;--accent-dim:rgba(251,146,60,0.35);--accent-bg:rgba(251,146,60,0.1);}
+    html[data-theme="light"]{--accent-text:color-mix(in srgb, #fb923c 62%, #000);}
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="../../index.html" class="back-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg>
+      메인으로
+    </a>
+    <nav class="top-nav-wrap" aria-label="주요 메뉴"><ul class="top-nav">
+      <li><a href="../../index.html#options">임대 옵션</a></li>
+      <li><a href="../../index.html#games">추천 사양</a></li>
+      <li><a href="../../index.html#service">장점</a></li>
+      <li><a href="../../index.html#gallery">갤러리</a></li>
+      <li><a href="../../index.html#faq">FAQ</a></li>
+      <li class="top-dd"><button class="top-dd-btn" type="button" aria-expanded="false" aria-haspopup="true">게임 ▾</button><ul class="top-dd-menu"><li><a href="lineagem.html">리니지M</a></li><li><a href="lineage2m.html">리니지2M</a></li><li><a href="lineage2.html">리니지2 BASIC</a></li><li><a href="LC.html">리니지 클래식</a></li><li><a href="aion2.html">아이온2</a></li><li><a href="sol.html">솔: 인챈트</a></li><li><a href="jo.html">조선협객전</a></li><li><a href="joseon2m.html">조선협객전2M</a></li><li><a href="rohan2.html">로한2</a></li><li><a href="maple.html">메이플스토리</a></li><li><a href="wind.html">바람의나라</a></li><li><a href="gs.html">거상</a></li><li><a href="odin.html">오딘: 발할라 라이징</a></li><li><a href="night.html">나이트크로우</a></li><li><a href="rf.html">RF온라인 넥스트</a></li><li><a href="asdal.html">아스달연대기</a></li><li><a href="zeus.html">제우스: 오만의 신</a></li><li><a href="vam.html">뱀피르</a></li><li><a href="eclipse.html">이클립스: 더 웨이크닝</a></li><li><a href="dokkaebi.html">도깨비의세계</a></li><li><a href="dk.html">DK모바일 리본</a></li><li><a href="lordnine.html">로드나인</a></li><li><a href="overgeared.html">템빨: 오버기어드</a></li><li><a href="sa.html">서든어택</a></li><li><a href="eosred.html">에오스 레드</a></li><li><a href="elancia.html">일랜시아 모바일</a></li><li><a href="f4u.html">판타지포유</a></li><li><a href="r2.html">R2</a></li><li><a href="ragnarok.html">라그나로크 온라인</a></li><li><a href="mapleland.html">메이플랜드</a></li><li><a href="mu.html">뮤 온라인</a></li><li><a href="cheonsangbi-m2.html">천상비M2</a></li><li><a href="raven2.html">레이븐2</a></li><li><a href="lineage2rev.html">리니지2 레볼루션</a></li></ul></li>
+      <li><a class="top-cta" href="https://open.kakao.com/o/gdQUrDrh" target="_blank" rel="noopener">문의하기</a></li>
+    </ul></nav>
+    <div class="top-right">
+      <a class="site-name" href="../../index.html">나노원격임대</a>
+      <button class="theme-toggle" type="button" aria-label="라이트/다크 모드 전환" title="라이트/다크 모드 전환">
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <main class="wrap">
+
+    <div>
+      <p class="eyebrow">빌리기 전에 알아 두는 구조 이야기</p>
+      <h1 style="margin-top:8px"><em>가상 PC</em>일까 실제 PC일까, 구별하는 법</h1>
+      <p class="lead">원격으로 접속하면 두 방식 모두 평범한 윈도우 바탕화면이 뜹니다. 그래서 화면만으로는 내 앞의 PC가 <strong>큰 서버를 잘라 만든 한 조각</strong>인지, <strong>책상에 놓을 수 있는 본체 한 대</strong>인지 알기 어렵습니다. 어느 한쪽이 정답은 아니고, 하려는 일에 따라 맞는 쪽이 다릅니다.</p>
+      <div class="chips"><span class="chip">구조 비교표</span><span class="chip">확인 4단계</span><span class="chip">계약 전 질문</span></div>
+    </div>
+
+    <div class="game-image">
+      <img src="../gimg/vm-vs-real-remote-pc.webp" alt="원격임대 가상 PC 방식과 실제 PC 방식의 구조를 비교한 그림 - 나노원격임대" loading="eager">
+    </div>
+
+    <section class="keybox">
+      <h2>핵심만 먼저</h2>
+      <dl><div><dt>가상 PC</dt><dd>성능 좋은 장비 한 대 위에 윈도우 여러 개를 만들어 나눠 주는 방식입니다.</dd></div><div><dt>실제 PC</dt><dd>본체 한 대를 한 사람에게 통째로 내주는 방식입니다. 나노원격임대가 여기에 해당합니다.</dd></div><div><dt>구별</dt><dd>윈도우 표시 여러 곳을 겹쳐 보고, 업체에 직접 물어 맞춰 봅니다.</dd></div><div><dt>선택</dt><dd>가벼운 업무와 시험용은 가상 PC로 충분할 수 있고, 3D 게임은 그래픽 구성을 꼭 확인해야 합니다.</dd></div></dl>
+    </section>
+
+    <section class="card">
+      <h2>한 장으로 보는 구조 차이</h2>
+      
+      <table class="vs"><thead><tr><th scope="col">비교 항목</th><th scope="col">가상 PC</th><th scope="col">실제 PC</th></tr></thead><tbody><tr><th scope="row">자원</th><td>한 장비의 CPU·메모리·저장 장치를 나눠 배정</td><td>본체의 부품을 혼자 사용</td></tr><tr><th scope="row">CPU 표기</th><td>주로 vCPU(가상 CPU) 개수</td><td>CPU 모델명과 코어·쓰레드</td></tr><tr><th scope="row">그래픽</th><td>상품에 따라 전용 연결, 공유, 기본 화면 장치 등 다양</td><td>달려 있는 내장 또는 외장 그래픽</td></tr><tr><th scope="row">붐비는 시간</th><td>나눠 주는 정책에 따라 영향을 받을 수 있음</td><td>다른 임차인의 작업이 CPU를 가져가지 않음</td></tr><tr><th scope="row">강점</th><td>비교적 낮은 가격, 빠른 생성과 사양 변경, 상품에 따라 이전 상태 복원</td><td>예측하기 쉬운 성능, 하드웨어를 그대로 인식</td></tr><tr><th scope="row">살펴볼 점</th><td>게임이나 장치 인식에 제약이 있는지</td><td>사양을 바꾸려면 다른 PC로 옮겨야 할 수 있음</td></tr></tbody></table>
+      <p class="src">일반적인 경향을 정리한 표입니다. 실제 구성과 품질은 상품과 운영 방식에 따라 다릅니다. 실제 PC라도 접속하는 인터넷 상태의 영향은 받습니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>윈도우에서 확인하는 4단계</h2>
+      <p class="sec-intro">표시는 설정에 따라 감춰지거나 다르게 나올 수 있습니다. 한 단계의 결과만으로 결론 내리지 말고 네 곳을 모아서 판단하세요.</p>
+      <ol class="flow"><li><b>작업 관리자 열기</b><p>Ctrl+Shift+Esc를 누른 뒤 '성능' 탭의 CPU 화면으로 갑니다. 아래쪽 정보에 '가상 머신' 항목이 '예'로 적혀 있으면 가상화 환경을 의심할 단서가 됩니다.</p></li><li><b>시스템 정보 보기</b><p>Win+R에 msinfo32를 입력합니다. 시스템 제조업체와 모델 칸에 VMware, VirtualBox, Xen, QEMU 같은 가상화 제품 이름이 보이는지 읽어 봅니다.</p></li><li><b>장치 관리자 살피기</b><p>'디스플레이 어댑터'를 펼쳐 그래픽 장치 이름을 확인합니다. 그래픽카드 모델명 없이 기본 어댑터나 가상 장치만 있다면 3D 작업은 따로 확인이 필요합니다. 드라이버가 빠져도 비슷하게 보일 수 있습니다.</p></li><li><b>업체 답변과 맞춰 보기</b><p>위 결과를 들고 방식과 그래픽 구성을 물어봅니다. 화면의 단서와 설명이 서로 맞는지가 마지막 확인입니다.</p></li></ol>
+    </section>
+
+    <section>
+      <h2>내 용도에는 어느 쪽일까</h2>
+      <p class="sec-intro">비싼 쪽이 늘 좋은 선택은 아닙니다. 하는 일에 맞춰 고르세요.</p>
+      <div class="duo"><div><h3>가상 PC가 어울릴 때</h3><ul class="checks"><li>문서·웹 중심의 업무</li><li>설치했다 지우기를 반복하는 시험</li><li>필요한 사양이 자주 바뀌는 경우</li><li>적은 비용으로 윈도우 하나가 필요한 경우</li></ul></div><div><h3>실제 PC가 어울릴 때</h3><ul class="checks"><li>3D 게임이나 앱플레이어를 오래 켜 두는 경우</li><li>창을 여러 개 띄워 성능 여유가 필요한 경우</li><li>어떤 CPU와 그래픽을 쓰는지 분명히 알고 싶은 경우</li><li>가상 환경에서 실행이 제한되는 프로그램을 쓰는 경우</li></ul></div></div>
+    </section>
+
+    <section>
+      <h2>계약 전에 던져 볼 질문</h2>
+      <p class="sec-intro">답을 글로 남겨 두면 나중에 비교하기 좋습니다.</p>
+      <div class="asks"><div class="ask"><q>본체 한 대를 저만 쓰나요, 나눠 쓰나요?</q><p>'전용'이라는 말은 뜻이 넓을 수 있습니다. 배정만 따로 한 가상 PC인지, 물리적인 PC 한 대인지까지 물어보세요.</p></div><div class="ask"><q>그래픽 장치의 모델명이 무엇인가요?</q><p>그래픽이 있다는 답보다 모델명과 연결 방식이 중요합니다. 가상 PC도 그래픽카드를 전용으로 연결한 구성이면 사정이 다릅니다.</p></div><div class="ask"><q>제가 하려는 게임을 이 환경에서 돌린 적이 있나요?</q><p>게임사 정책에 따라 가상 환경 이용이 제한될 수 있습니다. 업체 답과 함께 게임사의 공식 공지도 확인하세요.</p></div></div>
+    </section>
+
+    <div class="notice"><b>숫자만 나란히 놓지 마세요</b>가상 PC의 8 vCPU와 실제 CPU의 8코어는 같은 단위가 아닙니다. 사양표는 출발점으로 삼고, 가능하면 짧은 기간 동안 평소에 쓰는 시간대에 직접 써 보며 판단하세요.</div>
+
+    <a href="../../index.html#options" class="home-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12L12 3l9 9"/><path d="M9 21V12h6v9"/></svg>
+      실시간 임대 컴퓨터 확인
+    </a>
+
+    <section>
+      <h2>가상 PC·실제 PC 구별 질문 모음</h2>
+      <details><summary>작업 관리자에 '가상 머신' 줄이 없으면 실제 PC인가요?</summary><div class="faq-body">그렇게 단정할 수는 없습니다. 환경이나 설정에 따라 표시가 다를 수 있고, 또 '가상화: 사용'은 CPU의 가상화 기능이 켜져 있다는 뜻이라 '가상 머신' 표시와는 다른 항목입니다. 시스템 정보와 장치 관리자를 함께 보고 업체에도 물어보세요.</div></details>
+      <details><summary>vCPU는 무엇인가요?</summary><div class="faq-body">가상 PC에 배정하는 가상의 처리 장치 수입니다. 실제 CPU의 처리 시간을 어떻게 나누는지는 서비스마다 달라서, 같은 숫자라도 체감 성능이 같지 않을 수 있습니다.</div></details>
+      <details><summary>가상 PC에서는 게임이 전부 안 되나요?</summary><div class="faq-body">전부 안 되는 것은 아닙니다. 그래픽 구성이 받쳐 주고 게임이 허용하면 돌아갈 수 있습니다. 두 조건은 게임마다, 상품마다 다르므로 결제 전에 확인해야 합니다.</div></details>
+      <details><summary>가상 PC가 더 저렴하면 손해 보는 것인가요?</summary><div class="faq-body">아닙니다. 장비를 나눠 쓰기 때문에 가격을 낮출 수 있는 정상적인 서비스 방식입니다. 가벼운 작업이라면 합리적인 선택이 될 수 있습니다.</div></details>
+      <details><summary>나노원격임대에서 빌리면 PC를 누구와 나눠 쓰나요?</summary><div class="faq-body">나눠 쓰지 않습니다. 실제 PC 한 대를 한 분이 사용하는 방식이며, 옵션에 따라 내장 그래픽 또는 외장 그래픽 구성이 다릅니다. 월 요금은 35,000원부터입니다.</div></details>
+      <details><summary>이미 다른 곳에서 쓰는 PC가 느린데 가상 머신 때문일까요?</summary><div class="faq-body">원인 후보 중 하나일 뿐입니다. 부족한 메모리, 그래픽 설정, 접속 인터넷, 함께 켠 프로그램 수도 원인이 됩니다. 위 4단계로 방식을 확인하면서 작업 관리자의 사용률도 같이 보세요.</div></details>
+    </section>
+
+    <section>
+      <h2>이어서 읽기</h2>
+      <div class="more"><a href="remote-pc-checklist.html"><b>원격PC 대여 전 체크리스트</b><span>처음 빌리기 전에 채워 볼 다섯 칸</span></a><a href="remote-pc-rental.html"><b>원격PC 임대 가이드</b><span>서비스 개념과 옵션별 가격표</span></a></div>
+    </section>
+
+    <div class="cta">
+      <p class="cta-label">궁금한 점은 카카오톡으로 편하게 물어보세요</p>
+      <a href="https://open.kakao.com/o/gdQUrDrh" target="_blank" rel="noopener" class="btn btn-kakao">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.477 3 2 6.477 2 11c0 2.937 1.635 5.5 4.11 7.1l-.97 3.57 3.94-2.06C10.3 19.87 11.13 20 12 20c5.523 0 10-3.477 10-8s-4.477-9-10-9z"/></svg>
+        카카오톡 문의하기
+      </a>
+      <a href="../../index.html" class="btn btn-main">자세한 내용 보기 → 나노 홈페이지</a>
+    </div>
+  </main>
+
+  <script>(function(){var b=document.querySelector(".top-dd-btn"),m=document.querySelector(".top-dd-menu");if(!b||!m)return;var c=function(){m.classList.remove("open");b.setAttribute("aria-expanded","false")};b.addEventListener("click",function(e){e.stopPropagation();var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false")});document.addEventListener("click",function(e){if(!m.contains(e.target))c()});document.addEventListener("keydown",function(e){if(e.key==="Escape")c()})})();</script>
+  <script>document.querySelector(".theme-toggle").addEventListener("click",()=>{const r=document.documentElement,l=r.getAttribute("data-theme")!=="light";l?r.setAttribute("data-theme","light"):r.removeAttribute("data-theme");try{localStorage.setItem("nano-theme",l?"light":"dark")}catch(e){}});</script>
+</body>
+</html>
