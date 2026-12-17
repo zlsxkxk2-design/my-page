@@ -128,6 +128,15 @@
     .fact-head{display:flex;flex-direction:column;gap:6px;margin-bottom:18px;}
     .price-table td:nth-child(3){white-space:nowrap;}
     @media (max-width:480px){.grid{grid-template-columns:1fr;}h1{font-size:1.4rem;}th{white-space:normal;}}
+    .answer{margin-top:14px;padding:14px 16px;border:1px solid var(--accent-dim);background:var(--accent-bg);border-radius:var(--radius);font-size:0.92rem;line-height:1.8;}
+    .answer b{display:block;color:var(--accent-text);font-size:0.8rem;margin-bottom:4px;}
+    /* 1023px 이하: .col-main/.col-side 를 펼치고 order 로 원래 순서 유지 */
+    .col-main,.col-side{display:contents;}
+    @media (min-width:1024px){
+      .wrap{max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 40px;align-items:start;padding:44px 32px 64px;}
+      .col-main,.col-side{display:flex;flex-direction:column;gap:32px;min-width:0;}
+      .col-side{position:sticky;top:24px;}
+    }
     .sec-intro{font-size:0.9rem;color:var(--muted);line-height:1.8;margin:-4px 0 16px;}
     .keybox{border:1px solid var(--accent-dim);border-radius:var(--radius);overflow:hidden;background:var(--card);}
     .keybox h2{margin:0;padding:16px 20px;background:var(--accent-bg);}
@@ -205,26 +214,26 @@
   </div>
 
   <main class="wrap">
-
-    <div class="game-image">
+  <div class="col-main">
+    <div style="order:0" class="game-image">
       <img src="../gimg/checklist-remote-pc.webp" alt="원격임대 신청 전 확인 항목을 정리한 체크리스트 - 나노원격임대" loading="eager" width="1200" height="675">
     </div>
 
-    <div>
+    <div style="order:1">
       <p class="eyebrow">처음 빌리는 분을 위한 점검표</p>
       <h1 style="margin-top:8px">원격PC <em>대여 전 체크리스트</em>, 신청 전 확인할 5가지</h1>
       <p class="lead">원격PC를 대여하기 전에는 <strong>게임 규칙, 동시에 켤 창의 수, 남은 대수, 비용, 접속 기기</strong>의 다섯 가지를 확인하면 됩니다. 이 체크리스트는 나노원격임대에서 원격임대를 처음 신청하는 분을 위해 만들었습니다.<br>처음이면 옵션 이름부터 낯설어서 무엇을 물어봐야 할지 막막합니다. 사양을 외울 필요는 없습니다. <strong>무엇을 돌릴지, 몇 개를 켤지, 어디에서 들여다볼지</strong>만 정해지면 나머지는 순서대로 따라옵니다. 아래 점검표를 위에서부터 읽으며 내 답을 하나씩 적어 보세요.</p>
       <div class="chips"><span class="chip">점검 5항목</span><span class="chip">상담 메모 예시</span><span class="chip">첫 접속 날 순서</span></div>
     </div>
 
-    <p class="byline">작성 나노원격임대 · 게시 <time datetime="2026-12-07">2026.12.07</time> · 최종 수정 <time datetime="2026-12-07">2026.12.07</time></p>
+    <p style="order:2" class="byline">작성 나노원격임대 · 게시 <time datetime="2026-12-07">2026.12.07</time> · 최종 수정 <time datetime="2026-12-07">2026.12.07</time></p>
 
-    <section class="keybox">
+    <section style="order:3" class="keybox">
       <h2>원격PC 대여 전에 무엇부터 해야 하나요?</h2><p class="answer">게임 규칙을 먼저 읽고, 창 수에 맞는 옵션의 남은 대수와 비용을 확인한 뒤, 접속 기기를 준비하면 됩니다.</p>
       <dl><div><dt>먼저</dt><dd>내가 돌릴 게임의 안내 페이지를 열고 규칙과 권장 옵션을 읽습니다.</dd></div><div><dt>그다음</dt><dd>동시에 켤 창의 수를 정하고, 그 수에 맞는 옵션에 남은 대수가 있는지 봅니다.</dd></div><div><dt>비용</dt><dd>나노원격임대의 요금은 월 35,000원부터이고, 3개월을 한 번에 내면 90,000원부터입니다.</dd></div><div><dt>마지막</dt><dd>접속에 쓸 휴대폰이나 노트북에 원격 프로그램을 깔 준비를 합니다.</dd></div></dl>
     </section>
 
-    <section>
+    <section style="order:4">
       <h2>원격임대 신청 전에 확인할 5가지는 무엇인가요?</h2>
       <p class="sec-intro">게임 규칙, 창 개수, 남은 대수, 한 달 비용, 접속 기기입니다. 다섯 칸 중 비어 있는 칸이 있어도 괜찮습니다. 비어 있는 칸이 곧 상담 때 물어볼 질문이 됩니다.</p>
       <ol class="ncards">
@@ -236,27 +245,22 @@
       </ol>
     </section>
 
-    <section class="card">
+    <section style="order:5" class="card">
       <h2>원격임대 상담 때 무엇을 알려야 하나요?</h2>
       <p class="sec-intro">게임, 창 개수, 이용 기간, 접속 기기를 알려 주면 됩니다. 아래 네 줄만 채워 카카오톡에 붙여 넣으면 되묻는 횟수가 줄어듭니다.</p>
       <table class="vs"><thead><tr><th scope="col">적을 것</th><th scope="col">예시</th><th scope="col">이걸로 정해지는 것</th></tr></thead><tbody><tr><th scope="row">게임</th><td>게임 이름과 PC 실행 방식</td><td>필요한 그래픽 성능</td></tr><tr><th scope="row">창 개수</th><td>지금 2개, 나중에 3개</td><td>옵션과 대수</td></tr><tr><th scope="row">이용 기간</th><td>한 달 써 보고 결정</td><td>결제 방식</td></tr><tr><th scope="row">접속 기기</th><td>안드로이드 휴대폰, 노트북</td><td>쓰기 편한 접속 프로그램</td></tr></tbody></table>
       
     </section>
 
-    <section class="card">
+    <section style="order:6" class="card">
       <h2>원격PC 첫 접속 날에는 무엇을 확인하나요?</h2>
       <p class="sec-intro">접속, 로그인, 그래픽 설정, 재접속, 외부 통신망 접속을 차례로 확인합니다. 20분 안팎이면 되고, 접속 정보를 받은 날 한 번만 해 두면 이후에 당황할 일이 줄어듭니다.</p>
       <ol class="flow"><li><h3>평소 쓸 기기로 접속하기</h3><p>안내받은 정보로 들어가 화면과 마우스 조작이 자연스러운지 봅니다.</p></li><li><h3>게임을 켜고 로그인하기</h3><p>추가 인증을 요구하는 게임이 있으니 본인 인증 수단을 곁에 두세요.</p></li><li><h3>그래픽 설정 맞추기</h3><p>처음에는 낮은 단계에서 시작해 끊김이 없는지 보며 한 단계씩 올립니다.</p></li><li><h3>접속을 끊었다가 다시 들어가기</h3><p>원격 창을 닫아도 임대 PC는 켜져 있습니다. 다시 들어갔을 때 게임이 이어지는지 확인합니다.</p></li><li><h3>바깥 통신망에서도 들어가 보기</h3><p>집 와이파이가 아닌 휴대폰 데이터로 접속해 화질과 반응을 확인합니다. 데이터 사용량도 함께 살펴보세요.</p></li></ol>
     </section>
 
-    <div class="notice"><b>끊김이 생기면 이것부터</b>게임사의 점검이나 업데이트, PC 재부팅, 접속하는 쪽 인터넷 상태 때문에 화면이 잠시 멈추거나 게임이 종료될 수 있습니다. 게임 공지와 내 인터넷을 먼저 보고, 그래도 그대로면 증상이 나타난 시각을 적어 카카오톡으로 알려 주세요. 핵이나 외부 자동화 프로그램처럼 금지된 용도로는 이용할 수 없습니다.</div>
+    <div style="order:7" class="notice"><b>끊김이 생기면 이것부터</b>게임사의 점검이나 업데이트, PC 재부팅, 접속하는 쪽 인터넷 상태 때문에 화면이 잠시 멈추거나 게임이 종료될 수 있습니다. 게임 공지와 내 인터넷을 먼저 보고, 그래도 그대로면 증상이 나타난 시각을 적어 카카오톡으로 알려 주세요. 핵이나 외부 자동화 프로그램처럼 금지된 용도로는 이용할 수 없습니다.</div>
 
-    <a href="../../index.html#options" class="home-btn">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12L12 3l9 9"/><path d="M9 21V12h6v9"/></svg>
-      실시간 임대 컴퓨터 확인
-    </a>
-
-    <section>
+    <section style="order:9">
       <h2>신청 전에 많이 막히는 질문</h2>
       <details><summary>컴퓨터 사양을 하나도 모르는데 신청할 수 있나요?</summary><div class="faq-body">가능합니다. 부품 이름 대신 돌리려는 게임, 함께 켤 창의 수, 접속에 쓸 기기를 알려 주시면 그에 맞춰 옵션을 안내해 드립니다.</div></details>
       <details><summary>추천 옵션이 두 가지인 게임은 어느 것을 골라야 하나요?</summary><div class="faq-body">창을 하나만 켜고 가볍게 쓸지, 늘릴 여지를 남길지를 기준으로 삼으세요. 판단이 서지 않으면 예정한 창 수를 말씀해 주시는 것이 가장 정확합니다.</div></details>
@@ -266,12 +270,18 @@
       <details><summary>체크리스트를 다 못 채웠는데 문의해도 되나요?</summary><div class="faq-body">됩니다. 게임 이름 하나만 정해졌어도 상담을 시작할 수 있고, 나머지 칸은 이야기하면서 함께 정하면 됩니다.</div></details>
     </section>
 
-    <section>
+    <section style="order:10">
       <h2>이어서 읽기</h2>
       <div class="more"><a href="vm-vs-real-pc.html"><b>가상PC와 실제 PC의 차이와 구별법</b><span>빌리려는 PC가 어떤 방식인지 확인하는 순서</span></a><a href="remote-pc-rental.html"><b>원격PC 임대 가격·이용 방법 가이드</b><span>원격임대의 뜻과 옵션별 가격표</span></a></div>
     </section>
+  </div>
+  <aside class="col-side">
+    <a style="order:8" href="../../index.html#options" class="home-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12L12 3l9 9"/><path d="M9 21V12h6v9"/></svg>
+      실시간 임대 컴퓨터 확인
+    </a>
 
-    <div class="cta">
+    <div style="order:11" class="cta">
       <p class="cta-label">궁금한 점은 카카오톡으로 편하게 물어보세요</p>
       <a href="https://open.kakao.com/o/gdQUrDrh" target="_blank" rel="noopener" class="btn btn-kakao">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.477 3 2 6.477 2 11c0 2.937 1.635 5.5 4.11 7.1l-.97 3.57 3.94-2.06C10.3 19.87 11.13 20 12 20c5.523 0 10-3.477 10-8s-4.477-9-10-9z"/></svg>
@@ -279,6 +289,7 @@
       </a>
       <a href="../../index.html" class="btn btn-main">자세한 내용 보기 → 나노 홈페이지</a>
     </div>
+  </aside>
   </main>
 
   <script>(function(){var b=document.querySelector(".top-dd-btn"),m=document.querySelector(".top-dd-menu");if(!b||!m)return;var c=function(){m.classList.remove("open");b.setAttribute("aria-expanded","false")};b.addEventListener("click",function(e){e.stopPropagation();var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false")});document.addEventListener("click",function(e){if(!m.contains(e.target))c()});document.addEventListener("keydown",function(e){if(e.key==="Escape")c()})})();</script>

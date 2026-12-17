@@ -7,6 +7,16 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { GAMES, OPTIONS } from "./data.mjs";
 
+// 핵심 답변·추가 FAQ (extra.json): data.mjs 항목에 덧붙인다
+const EXTRA = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "extra.json"), "utf8"));
+for (const g of GAMES) {
+  const e = EXTRA[g.file];
+  if (!e) continue;
+  g.answer = e.answer;
+  g.faq = [...g.faq, ...e.faq];
+  if (e.updated > g.updated) g.updated = e.updated;
+}
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SITE = "https://원격임대.com";
 const KAKAO = "https://open.kakao.com/o/gdQUrDrh";
@@ -104,7 +114,16 @@ const CSS = `
     .btn-main:hover{color:var(--text);}
     .fact-head{display:flex;flex-direction:column;gap:6px;margin-bottom:18px;}
     .price-table td:nth-child(3){white-space:nowrap;}
-    @media (max-width:480px){.grid{grid-template-columns:1fr;}h1{font-size:1.4rem;}th{white-space:normal;}}`;
+    @media (max-width:480px){.grid{grid-template-columns:1fr;}h1{font-size:1.4rem;}th{white-space:normal;}}
+    .answer{margin-top:14px;padding:14px 16px;border:1px solid var(--accent-dim);background:var(--accent-bg);border-radius:var(--radius);font-size:0.92rem;line-height:1.8;}
+    .answer b{display:block;color:var(--accent-text);font-size:0.8rem;margin-bottom:4px;}
+    /* 1023px 이하: .col-main/.col-side 를 펼치고 order 로 원래 순서 유지 */
+    .col-main,.col-side{display:contents;}
+    @media (min-width:1024px){
+      .wrap{max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 40px;align-items:start;padding:44px 32px 64px;}
+      .col-main,.col-side{display:flex;flex-direction:column;gap:32px;min-width:0;}
+      .col-side{position:sticky;top:24px;}
+    }`;
 
 // 안내 페이지 전용 CSS — guideCss:true 인 페이지에만 붙는다 (다른 페이지 출력에는 영향 없음)
 const GUIDE_CSS = `
@@ -167,6 +186,17 @@ const isGame = (g) => !g.kind;
 const hexToRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(",");
 
 // ---------- 섹션 컴포넌트 ----------
+// AEO: 검색·AI 답변이 그대로 인용할 수 있는 짧은 핵심 답변 (data.mjs 의 answer)
+const answerBox = (g) => g.answer ? `\n      <div class="answer"><b>핵심 답변</b>${g.answer}</div>` : "";
+
+// PC 2단 배치에서 오른쪽에 따라오는 영역
+const SIDE = ["recommend", "homeBtn", "cta"];
+function columns(g) {
+  const main = [], side = [];
+  LAYOUTS[g.layout].forEach((k, i) => (SIDE.includes(k) ? side : main).push(S[k](g).replace(/<([a-z]+)/, `<$1 style="order:${i}"`)));
+  return `  <div class="col-main">${main.join("\n")}\n  </div>\n  <aside class="col-side">${side.join("\n")}\n  </aside>`;
+}
+
 const S = {
   image: (g) => `
     <div class="game-image">
@@ -176,7 +206,7 @@ const S = {
     <div>
       <p class="eyebrow">${esc(g.eyebrow)}</p>
       <h1 style="margin-top:8px">${g.h1}</h1>
-      <p class="lead">${g.lead}</p>
+      <p class="lead">${g.lead}</p>${answerBox(g)}
       ${g.chips ? `<div class="chips">${g.chips.map((c) => `<span class="chip">${esc(c)}</span>`).join("")}</div>` : ""}
     </div>`,
   byline: (g) => `
@@ -196,7 +226,7 @@ const S = {
       <div class="fact-head">
         <p class="eyebrow">${esc(g.eyebrow)}</p>
         <h1>${g.h1}</h1>
-      </div>
+      </div>${answerBox(g)}
       <table><tbody>${g.facts.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${v}</td></tr>`).join("")}</tbody></table>
       <p class="lead">${g.lead}</p>
     </section>`,
@@ -378,6 +408,7 @@ function render(g) {
     "@id": `${url}#webpage`,
     name: g.title.replace(/ \| 나노원격임대$/, ""),
     description: g.description,
+    ...(g.answer ? { abstract: g.answer.replace(/<[^>]+>/g, "") } : {}),
     url,
     inLanguage: "ko-KR",
     dateModified: g.updated,
@@ -418,7 +449,7 @@ function render(g) {
   <meta name="twitter:title" content="${esc(g.title.replace(/ \| 나노원격임대$/, ""))}">
   <meta name="twitter:description" content="${esc(g.description)}">
   <meta name="twitter:image" content="${ogImg}">` : "";
-  const body = LAYOUTS[g.layout].map((k) => S[k](g)).join("\n");
+  const body = columns(g);
   return `<!DOCTYPE html>
 <html lang="ko">
 <head>
