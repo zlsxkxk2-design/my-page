@@ -366,7 +366,7 @@ export const GAMES = [
     ],
   },
   {
-    file: "dokkaebi", name: "도깨비의세계", img: "dokkaebi-world-remote-pc.jpg", accent: "#a78bfa", layout: "L1", updated: "2026-10-10",
+    file: "dokkaebi", name: "도깨비의세계", img: "dokkaebi-world-remote-pc.webp", accent: "#a78bfa", layout: "L1", updated: "2026-10-10",
     title: "도깨비의세계 원격 임대 | 도깨비의세계 PC 원격PC | 나노원격임대",
     description: "도깨비의세계 원격PC 임대. 구글 플레이 게임즈 PC 버전으로 접속 중 자동사냥을 이어가고, 휴대폰은 원격 앱으로 확인하세요. 오프라인 사냥 8시간 이후에도 접속 유지 가능.",
     keywords: "도깨비의세계 원격PC, 도깨비의세계 원격임대, 도깨비의세계 PC버전, 도깨비의세계 자동사냥, 도깨비의세계 오프라인 사냥, 도깨비의세계 구글 플레이 게임즈, 도깨비의세계 사양, 원격PC 임대, 나노원격임대",
@@ -635,7 +635,7 @@ export const GAMES = [
     ],
   },
   {
-    file: "wind", name: "바람의나라", img: "baram-remote-pc.jpg", accent: "#4ade80", layout: "L3", updated: "2026-10-10",
+    file: "wind", name: "바람의나라", img: "baram-remote-pc.webp", accent: "#4ade80", layout: "L3", updated: "2026-10-10",
     title: "바람의나라 원격 임대 | 바람의나라 원격PC 접속 유지 | 나노원격임대",
     description: "바람의나라 원격PC 임대. 1996년부터 이어진 넥슨 바람의나라를 원격PC로 언제든 접속. 공식 자동사냥(600레벨·하루 4시간) 조건까지 정확히 안내.",
     keywords: "바람의나라 원격PC, 바람의나라 원격임대, 바람의나라 자동사냥, 바람의나라 PC임대, 바람의나라 접속유지, 바람의나라 사양, 원격PC 임대, 나노원격임대",
